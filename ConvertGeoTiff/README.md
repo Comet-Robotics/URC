@@ -3,15 +3,28 @@
 First, ensure you have navigated into this directory.
 Your terminal should show `/<...>/URC/ConvertGeoTiff$`
 
+
+Install submodules:
+```
+git submodule update --init --recursive
+```
+
 Install Python:
 ```
 sudo apt update && sudo apt install python3-full python3-pip
 ```
 
 Create and initialize environment (while inside this folder)
+
 ```
 python3 -m venv .venv
 source .venv/bin/activate
+```
+You should now see `(.venv)` in your terminal. 
+
+Example:
+```
+(.venv)  danwa@LAPTOP: ~/URC/ConvertGeoTiff$
 ```
 
 Install dependencies
@@ -26,6 +39,7 @@ To convert a GeoTiff file into a mesh and save it, run the following command:
 ```
 python convert_tiff.py <path_to_tiff_file> -r -s <path_for_saved_mesh>
 ```
+
 
 Command line options:
 ```
