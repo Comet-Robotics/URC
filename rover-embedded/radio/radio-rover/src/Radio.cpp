@@ -97,8 +97,13 @@ std::vector<uint8_t> Radio::receiveData() {
         uint8_t buff[FRAME_SIZE];
         uint16_t receiveStatus = m_radio.receive(buff, FRAME_SIZE);
 
-        //TODO: check receive status to verify data
-        //if(receiveStatus == ____) ...
+        // Check receive status to verify data
+        if(receiveStatus != RADIOLIB_ERR_NONE) {
+            Serial.println("Error: couldn't properly receive next frame");
+            // discard data we already collected (maybe we don't want to do this???)
+            out.clear();
+            return out;
+        }
 
         // load that raw data into a frame
         currFrame = Frame();

@@ -2,7 +2,7 @@
  * Copyright 2026 Comet Robotics - Wow, so professional
  * Author: Hudson Green
  * Contributors: N/A
- * Summary: Main entry point for the rover radio
+ * Summary: Main entry point for the rover radio - NOTE this project is incomplete and untested
  */
 
 #include <Radio.hpp>
@@ -21,7 +21,6 @@ void setup() {
 	
 	radio = new Radio(PIN_CHIP_SEL, PIN_IRQ, PIN_RST, SPI, 18, 16, 19, "K5UTD ", IS_MASTER);
 	radio->init();
-	
 }
 
 void loop() {
@@ -37,5 +36,6 @@ void loop() {
 			Serial.printf("%c", c);
 		}
 		Serial.println();
+		delay(100);
 	}
 }
